@@ -52,7 +52,13 @@ fun Explorador() {
         "Slider" to { EjemploSlider() },
         "Spacer" to { EjemploSpacer() },
         "Switch" to { EjemploSwitch() },
-        "TopAppBar" to { EjemploTopAppBar() }
+        "TopAppBar" to { EjemploTopAppBar() },
+        "BottomNavigation" to { EjemploBottomNavigation() },
+        "Dialog" to { EjemploDialog() },
+        "Divider" to { EjemploDivider() },
+        "DropDownMenu" to { EjemploDropdownMenu() },
+        "LazyVerticalGrid" to { EjemploLazyVerticalGrid() },
+        "NavigationRail" to { EjemploNavigationRail() }
     )
 
     var seleccionado by remember { mutableStateOf<String?>(null) }
