@@ -2,15 +2,16 @@ package com.example.exploracioncomponentes
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.exploracioncomponentes.ui.theme.ExploracionComponentesTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,11 +20,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ExploracionComponentesTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    Explorador()
                 }
             }
         }
@@ -31,17 +29,35 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
+fun Explorador() {
+    val componentes = mapOf<String, @Composable () -> Unit>(
+        "LazyColumn" to { EjemploLazyColumn() },
+        "LazyRow" to { EjemploLazyRow() },
+        "Surface" to { EjemploSurface() },
+        "Scaffold" to { EjemploScaffold() },
+        "Chip" to { EjemploChip() }
     )
-}
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ExploracionComponentesTheme {
-        Greeting("Android")
+    var seleccionado by remember { mutableStateOf<String?>(null) }
+
+    BackHandler(enabled = seleccionado != null) { seleccionado = null }
+
+    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+        val actual = seleccionado
+        if (actual == null) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(componentes.keys.toList()) { nombre ->
+                    Button(
+                        onClick = { seleccionado = nombre },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(nombre) }
+                }
+            }
+        } else {
+            componentes[actual]?.invoke()
+        }
     }
 }
