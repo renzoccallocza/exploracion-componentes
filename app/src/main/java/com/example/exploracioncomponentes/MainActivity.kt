@@ -40,7 +40,19 @@ fun Explorador() {
         "ConstraintLayout" to { EjemploConstraintLayout() },
         "BackdropScaffold" to { EjemploBackdropScaffold() },
         "FlowRow" to { EjemploFlowRow() },
-        "FlowColumn" to { EjemploFlowColumn() }
+        "FlowColumn" to { EjemploFlowColumn() },
+        "AlertDialog" to { EjemploAlertDialog() },
+        "Card" to { EjemploCard() },
+        "Checkbox" to { EjemploCheckbox() },
+        "FloatingActionButton" to { EjemploFab() },
+        "Icon" to { EjemploIcon() },
+        "Image" to { EjemploImagen() },
+        "ProgressBar" to { EjemploProgress() },
+        "RadioButton" to { EjemploRadioButton() },
+        "Slider" to { EjemploSlider() },
+        "Spacer" to { EjemploSpacer() },
+        "Switch" to { EjemploSwitch() },
+        "TopAppBar" to { EjemploTopAppBar() }
     )
 
     var seleccionado by remember { mutableStateOf<String?>(null) }
