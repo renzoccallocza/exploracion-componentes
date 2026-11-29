@@ -35,7 +35,12 @@ fun Explorador() {
         "LazyRow" to { EjemploLazyRow() },
         "Surface" to { EjemploSurface() },
         "Scaffold" to { EjemploScaffold() },
-        "Chip" to { EjemploChip() }
+        "Chip" to { EjemploChip() },
+        "Grid" to { EjemploGrid() },
+        "ConstraintLayout" to { EjemploConstraintLayout() },
+        "BackdropScaffold" to { EjemploBackdropScaffold() },
+        "FlowRow" to { EjemploFlowRow() },
+        "FlowColumn" to { EjemploFlowColumn() }
     )
 
     var seleccionado by remember { mutableStateOf<String?>(null) }

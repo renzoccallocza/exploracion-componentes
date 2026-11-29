@@ -1,5 +1,13 @@
 package com.example.exploracioncomponentes
 
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.material.BackdropScaffold
+import androidx.compose.material.BackdropValue
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.rememberBackdropScaffoldState
+import androidx.compose.ui.Alignment
+import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -86,3 +94,94 @@ fun EjemploChip() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewChip() { EjemploChip() }
+
+// 6. Grid (en Compose: LazyVerticalGrid)
+@Composable
+fun EjemploGrid() {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(18) { i ->
+            Surface(color = Color(0xFFD0BCFF), shape = RoundedCornerShape(8.dp)) {
+                Box(modifier = Modifier.height(80.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text("$i")
+                }
+            }
+        }
+    }
+}
+
+// 7. ConstraintLayout
+@Composable
+fun EjemploConstraintLayout() {
+    ConstraintLayout(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        val (titulo, boton) = createRefs()
+        Text(
+            "Título anclado arriba",
+            modifier = Modifier.constrainAs(titulo) {
+                top.linkTo(parent.top)
+                start.linkTo(parent.start)
+            }
+        )
+        Button(
+            onClick = {},
+            modifier = Modifier.constrainAs(boton) {
+                top.linkTo(titulo.bottom, margin = 16.dp)
+                end.linkTo(parent.end)
+            }
+        ) { Text("Anclado a la derecha") }
+    }
+}
+
+// 8. BackdropScaffold (Material 2)
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+fun EjemploBackdropScaffold() {
+    val estado = rememberBackdropScaffoldState(BackdropValue.Concealed)
+    BackdropScaffold(
+        scaffoldState = estado,
+        appBar = {
+            androidx.compose.material.TopAppBar(
+                title = { androidx.compose.material.Text("Backdrop") }
+            )
+        },
+        backLayerContent = {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("Capa trasera")
+            }
+        },
+        frontLayerContent = {
+            Text("Capa frontal (desliza hacia abajo)", modifier = Modifier.padding(16.dp))
+        },
+        peekHeight = 120.dp
+    )
+}
+
+// 9. FlowRow
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EjemploFlowRow() {
+    FlowRow(
+        modifier = Modifier.padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        repeat(15) { i -> AssistChip(onClick = {}, label = { Text("Etiqueta $i") }) }
+    }
+}
+
+// 10. FlowColumn
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EjemploFlowColumn() {
+    FlowColumn(
+        modifier = Modifier.padding(16.dp).height(300.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        repeat(12) { i -> AssistChip(onClick = {}, label = { Text("Item $i") }) }
+    }
+}
