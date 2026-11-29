@@ -58,7 +58,12 @@ fun Explorador() {
         "Divider" to { EjemploDivider() },
         "DropDownMenu" to { EjemploDropdownMenu() },
         "LazyVerticalGrid" to { EjemploLazyVerticalGrid() },
-        "NavigationRail" to { EjemploNavigationRail() }
+        "NavigationRail" to { EjemploNavigationRail() },
+        "OutlinedTextField" to { EjemploOutlinedTextField() },
+        "Pager" to { EjemploPager() },
+        "Snackbar" to { EjemploSnackbar() },
+        "TabRow" to { EjemploTabRow() },
+        "Tooltip" to { EjemploTooltip() }
     )
 
     var seleccionado by remember { mutableStateOf<String?>(null) }

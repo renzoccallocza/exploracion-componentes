@@ -1,6 +1,10 @@
 package com.example.exploracioncomponentes
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -145,6 +149,98 @@ fun EjemploNavigationRail() {
         }
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text("Pantalla: ${items[seleccion].first}")
+        }
+    }
+}
+
+// 29. OutlinedTextField
+@Composable
+fun EjemploOutlinedTextField() {
+    var texto by remember { mutableStateOf("") }
+    Column(modifier = Modifier.padding(16.dp)) {
+        OutlinedTextField(
+            value = texto,
+            onValueChange = { texto = it },
+            label = { Text("Tu nombre") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text("Escribiste: $texto")
+    }
+}
+
+// 30. Pager (en Compose: HorizontalPager)
+@Composable
+fun EjemploPager() {
+    val estado = rememberPagerState(pageCount = { 3 })
+    val colores = listOf(Color(0xFFD0BCFF), Color(0xFFB5E5CF), Color(0xFFFFD6A5))
+    HorizontalPager(state = estado, modifier = Modifier.fillMaxSize()) { pagina ->
+        Box(
+            modifier = Modifier.fillMaxSize().background(colores[pagina]),
+            contentAlignment = Alignment.Center
+        ) { Text("Página ${pagina + 1} de 3 (desliza)", style = MaterialTheme.typography.headlineSmall) }
+    }
+}
+
+// 31. Snackbar
+@Composable
+fun EjemploSnackbar() {
+    val snackbarState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbarState) }
+    ) { padding ->
+        Box(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Button(onClick = {
+                scope.launch {
+                    snackbarState.showSnackbar(
+                        message = "Mensaje enviado",
+                        actionLabel = "Deshacer"
+                    )
+                }
+            }) { Text("Mostrar Snackbar") }
+        }
+    }
+}
+
+// 32. TabRow
+@Composable
+fun EjemploTabRow() {
+    var seleccion by remember { mutableStateOf(0) }
+    val titulos = listOf("Música", "Videos", "Fotos")
+    Column {
+        TabRow(selectedTabIndex = seleccion) {
+            titulos.forEachIndexed { index, titulo ->
+                Tab(
+                    selected = seleccion == index,
+                    onClick = { seleccion = index },
+                    text = { Text(titulo) }
+                )
+            }
+        }
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text("Contenido de ${titulos[seleccion]}")
+        }
+    }
+}
+
+// 33. Tooltip
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EjemploTooltip() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+            tooltip = { PlainTooltip { Text("Agregar a favoritos") } },
+            state = rememberTooltipState()
+        ) {
+            IconButton(onClick = {}) {
+                Icon(Icons.Default.Favorite, contentDescription = "Favorito")
+            }
         }
     }
 }
